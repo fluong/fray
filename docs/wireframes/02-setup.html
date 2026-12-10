@@ -5,21 +5,26 @@
 <title>Fray · Post-install setup</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#18181b;background:#f4f4f5}
-a{color:#1d4ed8}a:hover{color:#1e3a8a}
-.chip{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border:1px solid #a1a1aa;border-radius:999px;color:#3f3f46;background:#fff;white-space:nowrap}
-.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
-pre{margin:0;font-size:12px;line-height:18px;background:#18181b;color:#f4f4f5;border-radius:6px;padding:12px;overflow-x:auto}
-.step{background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:20px;display:flex;gap:16px}
-.num{flex:0 0 32px;height:32px;border-radius:16px;border:1px solid #52525b;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;color:#1c1915;background:#f4f1ea}
+:focus-visible{outline:2px solid #0c5c48;outline-offset:3px}
+.chip.ok{color:#0c5c48;border-color:#0c5c48}
+.chip.dash{border-style:dashed;color:#5e584e}
+.chip.hi{color:#9f1239;background:#ffe4e6;border-color:transparent;font-weight:650}
+.chip.med{color:#9a3412;background:#ffedd5;border-color:transparent;font-weight:650}
+a{color:#0c5c48;text-underline-offset:0.2em}a:hover{color:#1c1915}
+.chip{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border:1px solid #e3ddd2;border-radius:999px;color:#1c1915;background:#fffcf7;white-space:nowrap}
+.mono{font-family:ui-monospace,'SFMono-Regular','SF Mono',Menlo,Consolas,monospace;font-size:13px}
+pre{margin:0;font-family:ui-monospace,'SFMono-Regular','SF Mono',Menlo,Consolas,monospace;font-size:12px;line-height:18px;background:#ebe6dc;color:#1c1915;border:1px solid #e3ddd2;border-radius:12px;padding:12px;overflow-x:auto}
+.step{background:#fffcf7;border:1px solid #e3ddd2;border-radius:12px;padding:20px;display:flex;gap:16px}
+.num{flex:0 0 32px;height:32px;border-radius:16px;border:1px solid #5e584e;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
 </style>
 </head>
 <body>
 <main style="max-width:960px;margin:0 auto;padding:48px 32px;display:flex;flex-direction:column;gap:16px">
-<div style="font-weight:700;font-size:20px">fray</div>
+<div style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:24px;letter-spacing:-0.03em;color:#1c1915;text-decoration:none"><svg width="21" height="28" viewBox="10 4 30 40" aria-hidden="true" style="color:#0c5c48"><path d="M16 38V10H34M16 24H29" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="34" cy="10" r="4.5" fill="currentColor"></circle><circle cx="29" cy="24" r="4.5" fill="currentColor"></circle><circle cx="16" cy="38" r="4.5" fill="currentColor"></circle></svg><span>fray</span></div>
 <h1 style="margin:0;font-size:30px">Fray is installed on acme-org</h1>
-<p style="margin:0 0 8px;font-size:15px;line-height:24px;color:#3f3f46">2 of 3 free repositories selected: <b>payments-infra</b>, <b>edge-gateway</b>. Selecting more than 3 pauses scans for all of them. Fray never clones your code; the App can read metadata only.</p>
-<div class="step"><div class="num" style="background:#18181b;color:#fff;border-color:#18181b">✓</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><h2 style="margin:0;font-size:16px">Install the App and select repositories</h2><a href="https://github.com/apps/fray-getfray-dev" style="font-size:14px">Change selection on GitHub ↗</a></div></div>
+<p style="margin:0 0 8px;font-size:15px;line-height:24px;color:#5e584e">2 of 3 free repositories selected: <b>payments-infra</b>, <b>edge-gateway</b>. Selecting more than 3 pauses scans for all of them. Fray never clones your code; the App can read metadata only.</p>
+<div class="step"><div class="num" style="background:#0c5c48;color:#f4fffb;border-color:#0c5c48">✓</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><h2 style="margin:0;font-size:16px">Install the App and select repositories</h2><a href="https://github.com/apps/fray-getfray-dev" style="font-size:14px">Change selection on GitHub ↗</a></div></div>
 <div class="step"><div class="num">2</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:16px">Create a redaction key</h2><pre>openssl rand -hex 32 | gh secret set FRAY_REDACTION_KEY</pre><p style="margin:0;font-size:13px;color:#9a3412">Keep it stable and back it up. Rotating or losing it resets your baseline.</p></div></div>
 <div class="step"><div class="num">3</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:16px">Add fray.yaml at the repo root</h2><pre>schema_version: fray-config/v1</pre></div></div>
 <div class="step"><div class="num">4</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:16px">Add the workflow</h2><pre>permissions:
@@ -32,14 +37,14 @@ steps:
     with:
       api-url: https://api.getfray.dev
       working-directory: .
-      redaction-key: ${{ secrets.FRAY_REDACTION_KEY }}</pre><div style="display:flex;gap:12px;flex-wrap:wrap"><button style="font:inherit;font-size:14px;padding:10px 14px;border:1px solid #a1a1aa;border-radius:6px;background:#fff">Copy full workflow</button><a href="https://github.com/fluong/fray/blob/main/docs/getting-started.md" style="font-size:14px;align-self:center">Bring your own plan, several stacks ↗</a></div></div></div>
-<div class="step"><div class="num">5</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:16px">Verify with <span class="mono" style="font-size:15px">mode: check</span></h2><p style="margin:0;font-size:14px;line-height:22px;color:#3f3f46">Run it from workflow_dispatch. It checks OIDC, config, key, plan and enrollment without submitting a scan.</p></div></div>
+      redaction-key: ${{ secrets.FRAY_REDACTION_KEY }}</pre><div style="display:flex;gap:12px;flex-wrap:wrap"><button style="font:inherit;font-size:14px;padding:10px 14px;border:1px solid #8a8378;border-radius:999px;background:#fffcf7;font-weight:650">Copy full workflow</button><a href="https://github.com/fluong/fray/blob/main/docs/getting-started.md" style="font-size:14px;align-self:center">Bring your own plan, several stacks ↗</a></div></div></div>
+<div class="step"><div class="num">5</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:16px">Verify with <span class="mono" style="font-size:15px">mode: check</span></h2><p style="margin:0;font-size:14px;line-height:22px;color:#5e584e">Run it from workflow_dispatch. It checks OIDC, config, key, plan and enrollment without submitting a scan.</p></div></div>
 <div class="step"><div class="num">6</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:16px">Push to the default branch, then open a PR</h2>
 <div style="display:flex;flex-direction:column;gap:6px;font-size:14px">
-<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>payments-infra</span><span class="chip">Baseline ready</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>payments-infra</span><span class="chip ok">✓ Baseline ready</span></div>
 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>edge-gateway</span><span class="chip">Waiting for first default-branch scan</span></div>
 </div></div></div>
-<a href="01-sign-in.html" style="align-self:flex-start;font-size:15px;font-weight:600;padding:12px 18px;border-radius:8px;background:#18181b;color:#fff;text-decoration:none">Open the dashboard</a>
+<a href="01-sign-in.html" style="align-self:flex-start;font-size:15px;font-weight:600;padding:12px 18px;border-radius:999px;background:#0c5c48;color:#f4fffb;text-decoration:none">Open the dashboard</a>
 </main>
 </body>
 </html>

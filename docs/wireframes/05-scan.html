@@ -5,81 +5,86 @@
 <title>Fray · Scan</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#18181b;background:#f4f4f5}
-a{color:#1d4ed8}a:hover{color:#1e3a8a}
-.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;background:#fff;border:1px solid #d4d4d8;border-radius:8px}
-.t th{text-align:left;font-weight:600;font-size:12px;color:#52525b;padding:10px 12px;border-bottom:1px solid #d4d4d8;background:#fafafa}
-.t td{padding:10px 12px;border-bottom:1px solid #e4e4e7;vertical-align:top}
-.t tbody tr:last-child td{border-bottom:0}
-.chip{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border:1px solid #a1a1aa;border-radius:999px;color:#3f3f46;background:#fff;white-space:nowrap}
-.warn{border-color:#c2410c;color:#c2410c}
-.hi{border-color:#b91c1c;color:#b91c1c}
-.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
-.nav a{color:#3f3f46;text-decoration:none;font-size:14px}.nav a:hover{color:#18181b}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;color:#1c1915;background:#f4f1ea}
+:focus-visible{outline:2px solid #0c5c48;outline-offset:3px}
+.chip.ok{color:#0c5c48;border-color:#0c5c48}
+.chip.dash{border-style:dashed;color:#5e584e}
+.t tbody th{background:#fffcf7;font-size:14px;color:#1c1915}
+.chip.med{color:#9a3412;background:#ffedd5;border-color:transparent;font-weight:650}
+a{color:#0c5c48;text-underline-offset:0.2em}a:hover{color:#1c1915}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;background:#fffcf7;border:1px solid #e3ddd2;border-radius:12px}
+.t th{text-align:left;font-weight:600;font-size:12px;color:#5e584e;padding:10px 12px;border-bottom:1px solid #e3ddd2;background:#f4f1ea}
+.t td{padding:10px 12px;border-bottom:1px solid #e3ddd2;vertical-align:top}
+.t tbody tr:last-child :is(td,th){border-bottom:0}
+.chip{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border:1px solid #e3ddd2;border-radius:999px;color:#1c1915;background:#fffcf7;white-space:nowrap}
+.chip.warn{color:#9a3412;background:#ffedd5;border-color:transparent;font-weight:650}
+.chip.hi{color:#9f1239;background:#ffe4e6;border-color:transparent;font-weight:650}
+.mono{font-family:ui-monospace,'SFMono-Regular','SF Mono',Menlo,Consolas,monospace;font-size:13px}
+.nav a{color:#1c1915;text-decoration:none;font-size:14px}.nav a:hover{text-decoration:underline;text-underline-offset:0.3rem}
 </style>
 </head>
 <body>
 <div>
-<header class="nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:12px 32px;background:#fff;border-bottom:1px solid #d4d4d8">
-<a href="03-org-overview.html" style="font-weight:700;font-size:18px;color:#18181b">fray</a>
-<button style="font:inherit;font-size:14px;padding:6px 12px;border:1px solid #a1a1aa;border-radius:6px;background:#fff">acme-org ▾</button>
+<header class="nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:12px 32px;background:#f4f1ea;border-bottom:1px solid #e3ddd2">
+<a href="03-org-overview.html" style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:24px;letter-spacing:-0.03em;color:#1c1915;text-decoration:none"><svg width="21" height="28" viewBox="10 4 30 40" aria-hidden="true" style="color:#0c5c48"><path d="M16 38V10H34M16 24H29" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="34" cy="10" r="4.5" fill="currentColor"></circle><circle cx="29" cy="24" r="4.5" fill="currentColor"></circle><circle cx="16" cy="38" r="4.5" fill="currentColor"></circle></svg><span>fray</span></a>
+<button style="font:inherit;font-size:14px;padding:6px 12px;border:1px solid #8a8378;border-radius:6px;background:#fffcf7">acme-org ▾</button>
 <nav style="display:flex;gap:20px;flex-wrap:wrap"><a href="03-org-overview.html">Overview</a><a href="08-waivers.html">Waivers</a><a href="09-org-settings.html">Settings</a><a href="https://github.com/fluong/fray/tree/main/docs/rules">Rules ↗</a></nav>
 <span style="margin-left:auto" class="chip">Read-only preview</span>
 <span style="font-size:14px">@octocat</span><a href="01-sign-in.html">Sign out</a>
 </header>
 <main style="max-width:1200px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:24px">
-<div style="font-size:14px;color:#52525b"><a href="03-org-overview.html">acme-org</a> / <a href="04-repository.html">payments-infra</a> / infra-aws / scan <span class="mono">7f3a…91c2</span></div>
+<div style="font-size:14px;color:#5e584e"><a href="03-org-overview.html">acme-org</a> / <a href="04-repository.html">payments-infra</a> / infra-aws / scan <span class="mono">7f3a…91c2</span></div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
 <h1 style="margin:0;font-size:28px">PR #412 · add-ingest-api</h1>
-<span class="mono" style="color:#52525b">e4f5a6b vs base a1b2c3d</span>
+<span class="mono" style="color:#5e584e">e4f5a6b vs base a1b2c3d</span>
 <span style="margin-left:auto;display:flex;gap:16px;font-size:14px"><a href="https://github.com">PR comment (real names) ↗</a><a href="https://github.com">Workflow run ↗</a></span>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
-<div style="flex:2 1 480px;background:#fff;border:2px solid #c2410c;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;align-items:center;gap:12px"><span class="chip warn" style="font-size:14px;padding:4px 12px">Merge gate: Blocked</span><span style="font-size:14px">2 new high-severity findings</span></div>
+<div style="flex:2 1 480px;background:#fffcf7;border:2px solid #9f1239;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:12px"><span class="chip hi" style="font-size:14px;padding:4px 12px">Merge gate: Blocked</span><span style="font-size:14px">2 new high-severity findings</span></div>
 <ul style="margin:0;padding-left:20px;font-size:14px;line-height:24px">
 <li><a href="06-finding.html">FR-029</a> Relational database is not directly reachable from the internet · <span class="mono">e9c4…7a10</span> (relational_db)</li>
 <li><a href="06-finding.html">FR-035</a> Traffic from internet-reachable compute to a datastore is encrypted · flow <span class="mono">f12a…0b3e</span></li>
 </ul>
 </div>
-<div style="flex:1 1 280px;background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px">
-<div style="font-size:12px;color:#52525b;font-weight:600">Compared with baseline main · a1b2c3d</div>
+<div style="flex:1 1 280px;background:#fffcf7;border:1px solid #e3ddd2;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:12px;color:#5e584e;font-weight:600">Compared with baseline main · a1b2c3d</div>
 <div style="display:flex;gap:24px"><div><b style="font-size:28px">3</b><div style="font-size:12px">new</div></div><div><b style="font-size:28px">1</b><div style="font-size:12px">resolved</div></div><div><b style="font-size:28px">14</b><div style="font-size:12px">unchanged</div></div></div>
-<div style="font-size:12px;color:#52525b">Same redaction key as baseline · client v0.42.0 · 41 rules evaluated, 1 skipped (needs newer client)</div>
+<div style="font-size:12px;color:#5e584e">Same redaction key as baseline · client v0.42.0 · 41 rules evaluated, 1 skipped (needs newer client)</div>
 </div>
 </div>
-<div role="tablist" style="display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #d4d4d8">
-<button role="tab" aria-selected="true" style="font:inherit;font-size:14px;font-weight:600;padding:10px 16px;border:0;border-bottom:2px solid #18181b;background:none">Findings (18)</button>
-<a href="07-data-flow-diagram.html" role="tab" style="font-size:14px;padding:10px 16px;color:#52525b;text-decoration:none">Data-flow diagram</a>
-<button role="tab" aria-selected="false" style="font:inherit;font-size:14px;padding:10px 16px;border:0;background:none;color:#52525b">Waiver outcomes (4)</button>
-<button role="tab" aria-selected="false" style="font:inherit;font-size:14px;padding:10px 16px;border:0;background:none;color:#52525b">Advisory</button>
+<div role="tablist" style="display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #e3ddd2">
+<button role="tab" aria-selected="true" style="font:inherit;font-size:14px;font-weight:600;padding:10px 16px;border:0;border-bottom:2px solid #0c5c48;background:none">Findings (18)</button>
+<a href="07-data-flow-diagram.html" role="tab" style="font-size:14px;padding:10px 16px;color:#5e584e;text-decoration:none">Data-flow diagram</a>
+<button role="tab" aria-selected="false" style="font:inherit;font-size:14px;padding:10px 16px;border:0;background:none;color:#5e584e">Waiver outcomes (4)</button>
+<button role="tab" aria-selected="false" style="font:inherit;font-size:14px;padding:10px 16px;border:0;background:none;color:#5e584e">Advisory</button>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px">
-<span style="color:#52525b">Filter</span>
-<button class="chip" style="font:inherit;font-size:12px;background:#18181b;color:#fff;border-color:#18181b">New in this PR</button>
+<span style="color:#5e584e">Filter</span>
+<button class="chip" style="font:inherit;font-size:12px;background:#0c5c48;color:#f4fffb;border-color:#0c5c48">New in this PR</button>
 <button class="chip" style="font:inherit;font-size:12px">Status: open ▾</button>
 <button class="chip" style="font:inherit;font-size:12px">Severity ▾</button>
 <button class="chip" style="font:inherit;font-size:12px">STRIDE ▾</button>
 <button class="chip" style="font:inherit;font-size:12px">Rule ▾</button>
-<label style="margin-left:auto;display:flex;gap:8px;align-items:center">Search digest <input type="text" placeholder="e9c4…" style="font:inherit;font-size:13px;padding:6px 8px;border:1px solid #a1a1aa;border-radius:6px;width:160px"></label>
+<label style="margin-left:auto;display:flex;gap:8px;align-items:center">Search digest <input type="text" placeholder="e9c4…" style="font:inherit;font-size:13px;padding:6px 8px;border:1px solid #8a8378;border-radius:6px;width:160px"></label>
 </div>
 <div style="overflow-x:auto">
 <table class="t">
 <thead><tr><th scope="col" style="width:9%">Change</th><th scope="col" style="width:30%">Rule</th><th scope="col" style="width:9%">Severity</th><th scope="col" style="width:16%">STRIDE</th><th scope="col" style="width:24%">Target</th><th scope="col" style="width:12%">Status</th></tr></thead>
 <tbody>
-<tr><td><span class="chip">New</span></td><td><a href="06-finding.html">FR-029</a> Relational database is not directly reachable from the internet</td><td><span class="chip hi">High</span></td><td>Info disclosure</td><td><span class="mono">e9c4…7a10</span><div style="font-size:12px;color:#52525b">relational_db · aws</div></td><td>Open</td></tr>
-<tr><td><span class="chip">New</span></td><td><a href="06-finding.html">FR-035</a> Traffic from internet-reachable compute to a datastore is encrypted</td><td><span class="chip hi">High</span></td><td>Info disclosure</td><td><span class="mono">f12a…0b3e</span><div style="font-size:12px;color:#52525b">flow · service → relational_db</div></td><td>Open</td></tr>
-<tr><td><span class="chip">New</span></td><td><a href="06-finding.html">FR-001</a> Network entry is not anonymous</td><td><span class="chip">Medium</span></td><td>Spoofing</td><td><span class="mono">3b7d…e451</span><div style="font-size:12px;color:#52525b">flow · internet → load_balancer</div></td><td>Unverified</td></tr>
-<tr><td><span class="chip">Resolved</span></td><td><a href="06-finding.html">FR-025</a> Object storage blocks public access</td><td><span class="chip hi">High</span></td><td>Info disclosure</td><td><span class="mono">5d20…c9f8</span><div style="font-size:12px;color:#52525b">object_storage · customer_uploads</div></td><td>Mitigated</td></tr>
-<tr><td><span style="color:#52525b">Unchanged</span></td><td><a href="06-finding.html">FR-010</a> Object storage is not public</td><td><span class="chip hi">High</span></td><td>Info disclosure</td><td><span class="mono">a0e1…44d2</span><div style="font-size:12px;color:#52525b">object_storage · backups</div></td><td>Waived · <span class="mono" style="font-size:12px">pub-assets-cdn</span></td></tr>
+<tr><td><span class="chip">New</span></td><td><a href="06-finding.html">FR-029</a> Relational database is not directly reachable from the internet</td><td><span class="chip hi">High</span></td><td>Info disclosure</td><td><span class="mono">e9c4…7a10</span><div style="font-size:12px;color:#5e584e">relational_db · aws</div></td><td><b>Open</b></td></tr>
+<tr><td><span class="chip">New</span></td><td><a href="06-finding.html">FR-035</a> Traffic from internet-reachable compute to a datastore is encrypted</td><td><span class="chip hi">High</span></td><td>Info disclosure</td><td><span class="mono">f12a…0b3e</span><div style="font-size:12px;color:#5e584e">flow · service → relational_db</div></td><td><b>Open</b></td></tr>
+<tr><td><span class="chip">New</span></td><td><a href="06-finding.html">FR-001</a> Network entry is not anonymous</td><td><span class="chip med">Medium</span></td><td>Spoofing</td><td><span class="mono">3b7d…e451</span><div style="font-size:12px;color:#5e584e">flow · internet → load_balancer</div></td><td><span class="chip dash">Unverified</span></td></tr>
+<tr><td><span class="chip">Resolved</span></td><td><a href="06-finding.html">FR-025</a> Object storage blocks public access</td><td><span class="chip hi">High</span></td><td>Info disclosure</td><td><span class="mono">5d20…c9f8</span><div style="font-size:12px;color:#5e584e">object_storage · customer_uploads</div></td><td><span class="chip ok">✓ Mitigated</span></td></tr>
+<tr><td><span style="color:#5e584e">Unchanged</span></td><td><a href="06-finding.html">FR-010</a> Object storage is not public</td><td><span class="chip hi">High</span></td><td>Info disclosure</td><td><span class="mono">a0e1…44d2</span><div style="font-size:12px;color:#5e584e">object_storage · backups</div></td><td><span class="chip dash">Waived</span> <span class="mono" style="font-size:12px">pub-assets-cdn</span></td></tr>
 </tbody>
 </table>
 </div>
-<div style="font-size:13px;color:#52525b">Showing 5 of 18 · names are redacted on Fray's side. Your PR comment shows the real Terraform addresses.</div>
-<section style="background:#fff;border:1px dashed #a1a1aa;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:13px;color:#5e584e">Showing 5 of 18 · names are redacted on Fray's side. Your PR comment shows the real Terraform addresses.</div>
+<section style="background:#fffcf7;border:1px dashed #8a8378;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px">
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><h2 style="margin:0;font-size:16px">Advisory notes</h2><span class="chip">Optional · LLM · only for new findings</span></div>
 <p style="margin:0;font-size:14px;line-height:22px"><b>Information disclosure:</b> the new ingest service <span class="mono">c81f…</span> writes to the database over an unencrypted flow and sits behind a public entry. Suggestion: require TLS on the DB connection and move the DB to a private subnet.</p>
-<p style="margin:0;font-size:12px;color:#52525b">Empty state when the org hasn't opted in: "Advisory enrichment is off for this organisation. Rules-only scans and the gate are unaffected."</p>
+<p style="margin:0;font-size:12px;color:#5e584e">Empty state when the org hasn't opted in: "Advisory enrichment is off for this organisation. Rules-only scans and the gate are unaffected."</p>
 </section>
 </main>
 </div>

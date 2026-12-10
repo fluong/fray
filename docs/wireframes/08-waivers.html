@@ -5,38 +5,44 @@
 <title>Fray · Waivers</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#18181b;background:#f4f4f5}
-a{color:#1d4ed8}a:hover{color:#1e3a8a}
-.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;background:#fff;border:1px solid #d4d4d8;border-radius:8px}
-.t th{text-align:left;font-weight:600;font-size:12px;color:#52525b;padding:10px 12px;border-bottom:1px solid #d4d4d8;background:#fafafa}
-.t td{padding:10px 12px;border-bottom:1px solid #e4e4e7;vertical-align:top}
-.t tbody tr:last-child td{border-bottom:0}
-.chip{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border:1px solid #a1a1aa;border-radius:999px;color:#3f3f46;background:#fff;white-space:nowrap}
-.warn{border-color:#c2410c;color:#c2410c}
-.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
-.nav a{color:#3f3f46;text-decoration:none;font-size:14px}.nav a:hover{color:#18181b}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;color:#1c1915;background:#f4f1ea}
+:focus-visible{outline:2px solid #0c5c48;outline-offset:3px}
+.chip.ok{color:#0c5c48;border-color:#0c5c48}
+.chip.dash{border-style:dashed;color:#5e584e}
+.chip.hi{color:#9f1239;background:#ffe4e6;border-color:transparent;font-weight:650}
+.t tbody th{background:#fffcf7;font-size:14px;color:#1c1915}
+.chip.med{color:#9a3412;background:#ffedd5;border-color:transparent;font-weight:650}
+a{color:#0c5c48;text-underline-offset:0.2em}a:hover{color:#1c1915}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;background:#fffcf7;border:1px solid #e3ddd2;border-radius:12px}
+.t th{text-align:left;font-weight:600;font-size:12px;color:#5e584e;padding:10px 12px;border-bottom:1px solid #e3ddd2;background:#f4f1ea}
+.t td{padding:10px 12px;border-bottom:1px solid #e3ddd2;vertical-align:top}
+.t tbody tr:last-child :is(td,th){border-bottom:0}
+.chip{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border:1px solid #e3ddd2;border-radius:999px;color:#1c1915;background:#fffcf7;white-space:nowrap}
+.chip.warn{color:#9a3412;background:#ffedd5;border-color:transparent;font-weight:650}
+.mono{font-family:ui-monospace,'SFMono-Regular','SF Mono',Menlo,Consolas,monospace;font-size:13px}
+.nav a{color:#1c1915;text-decoration:none;font-size:14px}.nav a:hover{text-decoration:underline;text-underline-offset:0.3rem}
 </style>
 </head>
 <body>
 <div>
-<header class="nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:12px 32px;background:#fff;border-bottom:1px solid #d4d4d8">
-<a href="03-org-overview.html" style="font-weight:700;font-size:18px;color:#18181b">fray</a>
-<button style="font:inherit;font-size:14px;padding:6px 12px;border:1px solid #a1a1aa;border-radius:6px;background:#fff">acme-org ▾</button>
-<nav style="display:flex;gap:20px;flex-wrap:wrap"><a href="03-org-overview.html">Overview</a><a href="08-waivers.html" style="font-weight:600;color:#18181b">Waivers</a><a href="09-org-settings.html">Settings</a><a href="https://github.com/fluong/fray/tree/main/docs/rules">Rules ↗</a></nav>
+<header class="nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:12px 32px;background:#f4f1ea;border-bottom:1px solid #e3ddd2">
+<a href="03-org-overview.html" style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:24px;letter-spacing:-0.03em;color:#1c1915;text-decoration:none"><svg width="21" height="28" viewBox="10 4 30 40" aria-hidden="true" style="color:#0c5c48"><path d="M16 38V10H34M16 24H29" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="34" cy="10" r="4.5" fill="currentColor"></circle><circle cx="29" cy="24" r="4.5" fill="currentColor"></circle><circle cx="16" cy="38" r="4.5" fill="currentColor"></circle></svg><span>fray</span></a>
+<button style="font:inherit;font-size:14px;padding:6px 12px;border:1px solid #8a8378;border-radius:6px;background:#fffcf7">acme-org ▾</button>
+<nav style="display:flex;gap:20px;flex-wrap:wrap"><a href="03-org-overview.html">Overview</a><a href="08-waivers.html" style="font-weight:600;color:#1c1915">Waivers</a><a href="09-org-settings.html">Settings</a><a href="https://github.com/fluong/fray/tree/main/docs/rules">Rules ↗</a></nav>
 <span style="margin-left:auto" class="chip">Read-only preview</span>
 <span style="font-size:14px">@octocat</span><a href="01-sign-in.html">Sign out</a>
 </header>
 <main style="max-width:1200px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:20px">
 <div style="display:flex;flex-direction:column;gap:6px">
 <h1 style="margin:0;font-size:28px">Waivers</h1>
-<p style="margin:0;font-size:14px;color:#52525b">Accepted-risk register, as reported by your latest scans. Waivers are edited in each repo's <span class="mono">.fray/waivers.yml</span>; reason and owner stay in the repo and are never sent to Fray.</p>
+<p style="margin:0;font-size:14px;color:#5e584e">Accepted-risk register, as reported by your latest scans. Waivers are edited in each repo's <span class="mono">.fray/waivers.yml</span>; reason and owner stay in the repo and are never sent to Fray.</p>
 </div>
 <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px">
-<div style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:14px"><div style="font-size:12px;color:#52525b">Applied</div><b style="font-size:24px">7</b></div>
-<div style="background:#fff;border:1px solid #c2410c;border-radius:8px;padding:14px"><div style="font-size:12px;color:#9a3412">Expiring soon</div><b style="font-size:24px">1</b></div>
-<div style="background:#fff;border:1px solid #c2410c;border-radius:8px;padding:14px"><div style="font-size:12px;color:#9a3412">Expired</div><b style="font-size:24px">1</b></div>
-<div style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:14px"><div style="font-size:12px;color:#52525b">Stale (matches nothing)</div><b style="font-size:24px">2</b></div>
-<div style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:14px"><div style="font-size:12px;color:#52525b">New in open PRs</div><b style="font-size:24px">1</b></div>
+<div style="background:#fffcf7;border:1px solid #e3ddd2;border-radius:12px;padding:14px"><div style="font-size:12px;color:#5e584e">Applied</div><b style="font-size:24px">7</b></div>
+<div style="background:#fffcf7;border:1px solid #9a3412;border-radius:12px;padding:14px"><div style="font-size:12px;color:#9a3412">Expiring soon</div><b style="font-size:24px">1</b></div>
+<div style="background:#fffcf7;border:1px solid #9f1239;border-radius:12px;padding:14px"><div style="font-size:12px;color:#9f1239">Expired</div><b style="font-size:24px">1</b></div>
+<div style="background:#fffcf7;border:1px solid #e3ddd2;border-radius:12px;padding:14px"><div style="font-size:12px;color:#5e584e">Stale (matches nothing)</div><b style="font-size:24px">2</b></div>
+<div style="background:#fffcf7;border:1px solid #e3ddd2;border-radius:12px;padding:14px"><div style="font-size:12px;color:#5e584e">New in open PRs</div><b style="font-size:24px">1</b></div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px">
 <button class="chip" style="font:inherit;font-size:12px">Repository ▾</button><button class="chip" style="font:inherit;font-size:12px">Stack ▾</button><button class="chip" style="font:inherit;font-size:12px">Status ▾</button><button class="chip" style="font:inherit;font-size:12px">Rule ▾</button>
@@ -45,15 +51,15 @@ a{color:#1d4ed8}a:hover{color:#1e3a8a}
 <table class="t">
 <thead><tr><th scope="col" style="width:18%">Waiver id</th><th scope="col" style="width:20%">Rule</th><th scope="col" style="width:16%">Target</th><th scope="col" style="width:18%">Repository · stack</th><th scope="col" style="width:12%">Expires</th><th scope="col" style="width:16%">Status</th></tr></thead>
 <tbody>
-<tr><th scope="row" class="mono" style="text-align:left;font-weight:500">pub-assets-cdn</th><td>FR-010 · <span class="chip" style="border-color:#b91c1c;color:#b91c1c">High</span></td><td class="mono">a0e1…44d2</td><td>payments-infra · infra-aws</td><td>2026-12-20</td><td><span class="chip warn">Expires in 10 days</span></td></tr>
-<tr><th scope="row" class="mono" style="text-align:left;font-weight:500">legacy-sftp-ingress</th><td>FR-034</td><td class="mono">91bc…3e07</td><td>edge-gateway</td><td>2026-12-01</td><td><span class="chip warn">Expired · finding open again</span></td></tr>
-<tr><th scope="row" class="mono" style="text-align:left;font-weight:500">shared-kms-key</th><td>FR-036</td><td class="mono">7d2f…a881</td><td>payments-infra · infra-gcp</td><td>2027-05-01</td><td><span class="chip">Applied</span></td></tr>
+<tr><th scope="row" class="mono" style="text-align:left;font-weight:500">pub-assets-cdn</th><td>FR-010 · <span class="chip hi">High</span></td><td class="mono">a0e1…44d2</td><td>payments-infra · infra-aws</td><td>2026-12-20</td><td><span class="chip warn">Expires in 10 days</span></td></tr>
+<tr><th scope="row" class="mono" style="text-align:left;font-weight:500">legacy-sftp-ingress</th><td>FR-034</td><td class="mono">91bc…3e07</td><td>edge-gateway</td><td>2026-12-01</td><td><span class="chip hi">Expired · finding open again</span></td></tr>
+<tr><th scope="row" class="mono" style="text-align:left;font-weight:500">shared-kms-key</th><td>FR-036</td><td class="mono">7d2f…a881</td><td>payments-infra · infra-gcp</td><td>2027-05-01</td><td><span class="chip ok">✓ Applied</span></td></tr>
 <tr><th scope="row" class="mono" style="text-align:left;font-weight:500">old-bucket-acl</th><td>FR-024</td><td class="mono">c3c3…0912</td><td>payments-infra · infra-aws</td><td>2027-02-14</td><td><span class="chip">Stale · target no longer in plan</span></td></tr>
 <tr><th scope="row" class="mono" style="text-align:left;font-weight:500">ingest-public-lb</th><td>FR-001</td><td class="mono">3b7d…e451</td><td>payments-infra · infra-aws</td><td>2027-03-10</td><td><span class="chip">New in <a href="05-scan.html">PR #412</a></span></td></tr>
 </tbody>
 </table>
 </div>
-<p style="margin:0;font-size:13px;color:#52525b">Waived and mitigated findings are not uploaded to GitHub Code Scanning, so this page and the PR comment are the record of accepted risk.</p>
+<p style="margin:0;font-size:13px;color:#5e584e">Waived and mitigated findings are not uploaded to GitHub Code Scanning, so this page and the PR comment are the record of accepted risk.</p>
 </main>
 </div>
 </body>

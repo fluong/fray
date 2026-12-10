@@ -163,25 +163,31 @@ visually hidden label.
 
 ## Applying it to the dashboard
 
-The [dashboard wireframes](../wireframes/README.md) are greyscale on purpose.
-To move them to the design system:
+The [dashboard wireframes](../wireframes/README.md) use this system:
 
-| Wireframe | Token |
+| Dashboard element | Token |
 |---|---|
-| Grey page, white panels | `--bg`, `--bg-raised`, `--line`, `--radius` |
-| Dark "selected" chips and tabs | `--accent` / `--accent-fg` |
-| "High" chips | `.severity-high` (same for medium and low) |
-| Digests, commits, rule ids | `--mono` |
-| Black header CTA | `.button` |
+| Page, panels, dividers | `--bg`, `--bg-raised`, `--line`, `--radius` |
+| Header | Logo lockup, `--bg` with a bottom `--line` |
+| Selected filter chips, active tab underline, meters | `--accent` / `--accent-fg` |
+| Primary call to action | `.button` (pill, `--accent`) |
+| Secondary actions | `.button.secondary`, with the control border below |
+| Severity chips | `.severity-{high,medium,low}` |
+| Digests, commits, rule ids, config | `--mono`; code blocks on `--code-bg` |
 
-**Gaps (proposals, not yet decided):** the site has no tokens for merge-gate
-and status states. Suggested, reusing existing colours so no new hues appear:
+**Gaps (proposals, not yet decided):**
 
-- **Blocked** gate and **Expired / over-cap** warnings: severity-high colours.
-- **Skipped** (rate limit, not enrolled) and **Expiring soon**: severity-medium
-  colours.
-- **Passed** and **Mitigated**: `--accent` text with a check icon; no new green.
-- **Unverified** and **Waived**: `--muted` text with a dashed `--line` pill.
+- **Control border.** `--line` is too faint for inputs, selects and secondary
+  buttons (1.2:1). The wireframes use `#8a8378` (3.3:1 on `--bg`, 3.7:1 on
+  `--bg-raised`) as a proposed `--control-line` token. The website does not
+  have it yet.
+- **Status states.** The site has no tokens for merge-gate and status states.
+  Suggested, reusing existing colours so no new hues appear:
+  - **Blocked** gate and **Expired / over-cap** warnings: severity-high colours.
+  - **Skipped** (rate limit, not enrolled) and **Expiring soon**: severity-medium
+    colours.
+  - **Passed** and **Mitigated**: `--accent` text with a check icon; no new green.
+  - **Unverified** and **Waived**: `--muted` text with a dashed `--line` pill.
 
 ## Assets
 

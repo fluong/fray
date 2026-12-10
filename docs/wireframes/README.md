@@ -6,8 +6,9 @@ count and digest shown is sample data.
 
 Each screen is a standalone HTML file (open it in a browser; links between
 screens work) with a PNG beside it. No scripts, no third-party assets.
-They are greyscale on purpose; the [design system](../design/design-system.md)
-says how they map to Fray's colours and components.
+They use the [design system](../design/design-system.md): the getfray.dev
+tokens, the Fray logo, and the proposed status colours (marked as proposals
+there).
 
 | # | Screen | Files |
 |---|---|---|
