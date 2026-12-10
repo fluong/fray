@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="128" viewBox="10 4 30 40" role="img" aria-label="Fray">
+	<title>Fray</title>
+	<path d="M16 38V10H34M16 24H29" fill="none" stroke="#f4f1ea" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+	<circle cx="34" cy="10" r="4.5" fill="#f4f1ea" />
+	<circle cx="29" cy="24" r="4.5" fill="#f4f1ea" />
+	<circle cx="16" cy="38" r="4.5" fill="#f4f1ea" />
+</svg>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fray · Post-install setup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#18181b;background:#f4f4f5}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+.chip{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border:1px solid #a1a1aa;border-radius:999px;color:#3f3f46;background:#fff;white-space:nowrap}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+pre{margin:0;font-size:12px;line-height:18px;background:#18181b;color:#f4f4f5;border-radius:6px;padding:12px;overflow-x:auto}
+.step{background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:20px;display:flex;gap:16px}
+.num{flex:0 0 32px;height:32px;border-radius:16px;border:1px solid #52525b;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+</style>
+</head>
+<body>
+<main style="max-width:960px;margin:0 auto;padding:48px 32px;display:flex;flex-direction:column;gap:16px">
+<div style="font-weight:700;font-size:20px">fray</div>
+<h1 style="margin:0;font-size:30px">Fray is installed on acme-org</h1>
+<p style="margin:0 0 8px;font-size:15px;line-height:24px;color:#3f3f46">2 of 3 free repositories selected: <b>payments-infra</b>, <b>edge-gateway</b>. Selecting more than 3 pauses scans for all of them. Fray never clones your code; the App can read metadata only.</p>
+<div class="step"><div class="num" style="background:#18181b;color:#fff;border-color:#18181b">✓</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><h2 style="margin:0;font-size:16px">Install the App and select repositories</h2><a href="https://github.com/apps/fray-getfray-dev" style="font-size:14px">Change selection on GitHub ↗</a></div></div>
+<div class="step"><div class="num">2</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:16px">Create a redaction key</h2><pre>openssl rand -hex 32 | gh secret set FRAY_REDACTION_KEY</pre><p style="margin:0;font-size:13px;color:#9a3412">Keep it stable and back it up. Rotating or losing it resets your baseline.</p></div></div>
+<div class="step"><div class="num">3</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:16px">Add fray.yaml at the repo root</h2><pre>schema_version: fray-config/v1</pre></div></div>
+<div class="step"><div class="num">4</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:16px">Add the workflow</h2><pre>permissions:
+  id-token: write        # required
+  contents: read         # required
+  pull-requests: write   # PR comment
+  security-events: write # SARIF
+steps:
+  - uses: fluong/fray@&lt;commit sha&gt; # v0.42.0
+    with:
+      api-url: https://api.getfray.dev
+      working-directory: .
+      redaction-key: ${{ secrets.FRAY_REDACTION_KEY }}</pre><div style="display:flex;gap:12px;flex-wrap:wrap"><button style="font:inherit;font-size:14px;padding:10px 14px;border:1px solid #a1a1aa;border-radius:6px;background:#fff">Copy full workflow</button><a href="https://github.com/fluong/fray/blob/main/docs/getting-started.md" style="font-size:14px;align-self:center">Bring your own plan, several stacks ↗</a></div></div></div>
+<div class="step"><div class="num">5</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:16px">Verify with <span class="mono" style="font-size:15px">mode: check</span></h2><p style="margin:0;font-size:14px;line-height:22px;color:#3f3f46">Run it from workflow_dispatch. It checks OIDC, config, key, plan and enrollment without submitting a scan.</p></div></div>
+<div class="step"><div class="num">6</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:16px">Push to the default branch, then open a PR</h2>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:14px">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>payments-infra</span><span class="chip">Baseline ready</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>edge-gateway</span><span class="chip">Waiting for first default-branch scan</span></div>
+</div></div></div>
+<a href="01-sign-in.html" style="align-self:flex-start;font-size:15px;font-weight:600;padding:12px 18px;border-radius:8px;background:#18181b;color:#fff;text-decoration:none">Open the dashboard</a>
+</main>
+</body>
+</html>

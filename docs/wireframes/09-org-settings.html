@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fray · Org settings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#18181b;background:#f4f4f5}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;background:#fff;border:1px solid #d4d4d8;border-radius:8px}
+.t th{text-align:left;font-weight:600;font-size:12px;color:#52525b;padding:10px 12px;border-bottom:1px solid #d4d4d8;background:#fafafa}
+.t td{padding:10px 12px;border-bottom:1px solid #e4e4e7;vertical-align:top}
+.t tbody tr:last-child td{border-bottom:0}
+.chip{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border:1px solid #a1a1aa;border-radius:999px;color:#3f3f46;background:#fff;white-space:nowrap}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.nav a{color:#3f3f46;text-decoration:none;font-size:14px}.nav a:hover{color:#18181b}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #e4e4e7;font-size:14px}
+</style>
+</head>
+<body>
+<div>
+<header class="nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:12px 32px;background:#fff;border-bottom:1px solid #d4d4d8">
+<a href="03-org-overview.html" style="font-weight:700;font-size:18px;color:#18181b">fray</a>
+<button style="font:inherit;font-size:14px;padding:6px 12px;border:1px solid #a1a1aa;border-radius:6px;background:#fff">acme-org ▾</button>
+<nav style="display:flex;gap:20px;flex-wrap:wrap"><a href="03-org-overview.html">Overview</a><a href="08-waivers.html">Waivers</a><a href="09-org-settings.html" style="font-weight:600;color:#18181b">Settings</a><a href="https://github.com/fluong/fray/tree/main/docs/rules">Rules ↗</a></nav>
+<span style="margin-left:auto" class="chip">Read-only preview</span>
+<span style="font-size:14px">@octocat</span><a href="01-sign-in.html">Sign out</a>
+</header>
+<main style="max-width:1200px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-size:28px">Organisation settings</h1>
+<p style="margin:0;font-size:14px;color:#52525b">View only. Repository selection changes on GitHub; everything else by writing to <a href="mailto:privacy@getfray.dev">privacy@getfray.dev</a>.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<section style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:20px">
+<h2 style="margin:0 0 6px;font-size:16px">Plan and limits</h2>
+<div class="row"><span>Plan</span><b>Free</b></div>
+<div class="row"><span>Repositories per installation</span><span>3 of 3</span></div>
+<div class="row"><span>Scans per repository per hour</span><span>30 (busiest now: 4)</span></div>
+<div class="row" style="border-bottom:0"><span>Scans per organisation per day</span><span>41 of 100</span></div>
+</section>
+<section style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:20px">
+<h2 style="margin:0 0 6px;font-size:16px">GitHub App installation</h2>
+<div class="row"><span>Account</span><span>acme-org (organisation)</span></div>
+<div class="row"><span>Status</span><span class="chip">Active</span></div>
+<div class="row"><span>Permissions</span><span>Metadata: read</span></div>
+<div class="row" style="border-bottom:0"><span>Selected repositories</span><a href="https://github.com/apps/fray-getfray-dev">Manage on GitHub ↗</a></div>
+</section>
+<section style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:20px">
+<h2 style="margin:0 0 6px;font-size:16px">Data protection</h2>
+<div class="row"><span>Require redaction</span><span class="chip">On</span></div>
+<div class="row"><span>Key fingerprints seen (90 days)</span><span class="mono">0123…cdef</span></div>
+<div class="row"><span>Data region</span><span>EU and UK</span></div>
+<div class="row" style="border-bottom:0"><span>Details</span><a href="https://github.com/fluong/fray/blob/main/docs/trust.md">Trust and data handling ↗</a></div>
+</section>
+<section style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:20px">
+<h2 style="margin:0 0 6px;font-size:16px">Advisory LLM enrichment</h2>
+<div class="row"><span>Status</span><span class="chip">Off</span></div>
+<p style="margin:10px 0 0;font-size:13px;line-height:20px;color:#3f3f46">Opt-in per organisation. Only neighbourhoods of new findings are sent, redacted, processed in the United States. Scans and the gate work without it.</p>
+</section>
+</div>
+<section style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:20px">
+<h2 style="margin:0 0 6px;font-size:16px">Retention</h2>
+<div class="row"><span>Scans, findings, archived diagrams</span><span>Until uninstall or repo removal, then deleted after 30 days</span></div>
+<div class="row"><span>Install audit events</span><span>12 months</span></div>
+<div class="row" style="border-bottom:0"><span>Dashboard sessions</span><span>8 hours</span></div>
+</section>
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px">Install audit log</h2>
+<div style="overflow-x:auto">
+<table class="t">
+<thead><tr><th scope="col" style="width:22%">When</th><th scope="col" style="width:38%">Event</th><th scope="col" style="width:40%">Actor (GitHub user id)</th></tr></thead>
+<tbody>
+<tr><td>2026-12-02 09:14</td><td>Repository added · data-lake</td><td class="mono">5832114</td></tr>
+<tr><td>2026-11-18 16:40</td><td>Repository removed · old-sandbox</td><td class="mono">5832114</td></tr>
+<tr><td>2026-10-20 11:02</td><td>App installed</td><td class="mono">1029384</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</body>
+</html>

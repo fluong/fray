@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fray · Finding</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#18181b;background:#f4f4f5}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+.chip{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border:1px solid #a1a1aa;border-radius:999px;color:#3f3f46;background:#fff;white-space:nowrap}
+.hi{border-color:#b91c1c;color:#b91c1c}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.nav a{color:#3f3f46;text-decoration:none;font-size:14px}.nav a:hover{color:#18181b}
+</style>
+</head>
+<body>
+<div>
+<header class="nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:12px 32px;background:#fff;border-bottom:1px solid #d4d4d8">
+<a href="03-org-overview.html" style="font-weight:700;font-size:18px;color:#18181b">fray</a>
+<button style="font:inherit;font-size:14px;padding:6px 12px;border:1px solid #a1a1aa;border-radius:6px;background:#fff">acme-org ▾</button>
+<nav style="display:flex;gap:20px;flex-wrap:wrap"><a href="03-org-overview.html">Overview</a><a href="08-waivers.html">Waivers</a><a href="09-org-settings.html">Settings</a><a href="https://github.com/fluong/fray/tree/main/docs/rules">Rules ↗</a></nav>
+<span style="margin-left:auto" class="chip">Read-only preview</span>
+<span style="font-size:14px">@octocat</span><a href="01-sign-in.html">Sign out</a>
+</header>
+<main style="max-width:1200px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:24px">
+<div style="font-size:14px;color:#52525b"><a href="03-org-overview.html">acme-org</a> / <a href="04-repository.html">payments-infra</a> / infra-aws / <a href="05-scan.html">PR #412</a> / FR-029</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip hi">High</span><span class="chip">Information disclosure</span><span class="chip">Exposure</span><span class="chip">New in this PR</span><span class="chip">Open</span></div>
+<h1 style="margin:0;font-size:28px">FR-029 · Relational database is not directly reachable from the internet</h1>
+<p style="margin:0;font-size:15px;color:#3f3f46">Relational database is publicly accessible and its network access rules are open to the internet.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px">Target</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:14px">
+<div><div style="font-size:12px;color:#52525b">Element</div><span class="mono">e9c4b21f…7a10</span></div>
+<div><div style="font-size:12px;color:#52525b">Kind · provider</div>relational_db · aws</div>
+<div><div style="font-size:12px;color:#52525b">Terraform address</div><span class="mono">0f3e…9d21</span> (redacted)</div>
+<div><div style="font-size:12px;color:#52525b">Purpose</div>— not declared</div>
+</div>
+<div style="font-size:13px;background:#f4f4f5;border-radius:6px;padding:10px 12px">Fray only receives HMAC digests. To see the real address, open the <a href="https://github.com">PR comment</a>, rendered in your CI with your key.</div>
+</section>
+<section style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:16px">Evidence</h2>
+<ul style="margin:0;padding-left:20px;font-size:14px;line-height:24px">
+<li><span class="mono">publicly_accessible = true</span></li>
+<li>Ingress from <span class="mono">0.0.0.0/0</span> on the database port</li>
+</ul>
+<a href="07-data-flow-diagram.html" style="font-size:14px">Show in data-flow diagram</a>
+</section>
+<section style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:16px">How to fix</h2>
+<p style="margin:0;font-size:14px;line-height:22px">Make the database not publicly accessible, or restrict its network access rules to known application sources.</p>
+<p style="margin:0;font-size:14px;line-height:22px"><b>AWS</b> (<span class="mono">aws_db_instance</span>): set <span class="mono">publicly_accessible = false</span>, or restrict DB security group ingress to the app security group.</p>
+<div style="border-top:1px dashed #a1a1aa;padding-top:10px;font-size:14px;line-height:22px"><span class="chip">Advisory · why here</span> The new ingest service is the only caller; nothing outside the VPC needs this port.</div>
+<a href="https://github.com/fluong/fray/blob/main/docs/rules/FR-029.md" style="font-size:14px">Full rule page ↗</a>
+</section>
+</div>
+<aside style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px">
+<section style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:16px">History on this target</h2>
+<ol style="margin:0;padding-left:18px;font-size:13px;line-height:22px">
+<li><b>PR #412</b> · first seen · Open · 12 min ago</li>
+<li>Not present on main <span class="mono">a1b2c3d</span></li>
+</ol>
+<div style="font-size:12px;color:#52525b">Merge gate blocks while this is open and new.</div>
+</section>
+<section style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:16px">Accept the risk</h2>
+<p style="margin:0;font-size:13px;line-height:20px">Waivers live in your repo. Add this to <span class="mono">.fray/waivers.yml</span>; high severity expires within 90 days.</p>
+<pre style="margin:0;font-size:12px;line-height:18px;background:#18181b;color:#f4f4f5;border-radius:6px;padding:12px;overflow-x:auto">- id: waiver-1
+  rule: FR-029
+  address: &lt;address from PR comment&gt;
+  reason: "…"
+  owner: "@team"
+  expires: "YYYY-MM-DD"</pre>
+<button style="font:inherit;font-size:14px;padding:10px 12px;border:1px solid #a1a1aa;border-radius:6px;background:#fff">Copy snippet</button>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</body>
+</html>

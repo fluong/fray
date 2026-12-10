@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fray · Operator: all organisations</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#18181b;background:#f4f4f5}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;background:#fff;border:1px solid #d4d4d8;border-radius:8px}
+.t th{text-align:left;font-weight:600;font-size:12px;color:#52525b;padding:10px 12px;border-bottom:1px solid #d4d4d8;background:#fafafa}
+.t td{padding:10px 12px;border-bottom:1px solid #e4e4e7;vertical-align:top}
+.t tbody tr:last-child td{border-bottom:0}
+.chip{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border:1px solid #a1a1aa;border-radius:999px;color:#3f3f46;background:#fff;white-space:nowrap}
+.warn{border-color:#c2410c;color:#c2410c}
+.nav a{color:#3f3f46;text-decoration:none;font-size:14px}.nav a:hover{color:#18181b}
+</style>
+</head>
+<body>
+<div>
+<div style="padding:8px 32px;background:#18181b;color:#fff;font-size:13px">Operator mode · your page views are logged (GitHub id, login, page, organisation) and kept 12 months.</div>
+<header class="nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:12px 32px;background:#fff;border-bottom:1px solid #d4d4d8">
+<a href="03-org-overview.html" style="font-weight:700;font-size:18px;color:#18181b">fray</a>
+<button style="font:inherit;font-size:14px;padding:6px 12px;border:1px solid #a1a1aa;border-radius:6px;background:#fff">All organisations ▾</button>
+<nav style="display:flex;gap:20px;flex-wrap:wrap"><a href="10-operator.html" style="font-weight:600;color:#18181b">Organisations</a><a href="03-org-overview.html">Overview</a></nav>
+<span style="margin-left:auto" class="chip">Operator</span>
+<span style="font-size:14px">@fray-ops</span><a href="01-sign-in.html">Sign out</a>
+</header>
+<main style="max-width:1200px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<h1 style="margin:0;font-size:28px">Organisations</h1>
+<label style="margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px">Find <input type="text" placeholder="org login" style="font:inherit;font-size:13px;padding:6px 8px;border:1px solid #a1a1aa;border-radius:6px;width:180px"></label>
+<button class="chip" style="font:inherit;font-size:12px">Needs attention</button>
+</div>
+<div style="overflow-x:auto">
+<table class="t">
+<thead><tr><th scope="col" style="width:18%">Organisation</th><th scope="col" style="width:12%">Access</th><th scope="col" style="width:14%">Install</th><th scope="col" style="width:11%">Repos</th><th scope="col" style="width:12%">Scans 24 h</th><th scope="col" style="width:18%">Skips 24 h</th><th scope="col" style="width:15%">Last scan</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left"><a href="03-org-overview.html">acme-org</a></th><td>Allowlisted</td><td><span class="chip">Active</span></td><td>3 / 3</td><td>41</td><td>1 · rate_limited</td><td>12 min ago</td></tr>
+<tr><th scope="row" style="text-align:left"><a href="03-org-overview.html">northwind</a></th><td>Allowlisted</td><td><span class="chip warn">Over cap</span></td><td>4 / 3</td><td>0</td><td>9 · installation_over_cap</td><td>2 days ago</td></tr>
+<tr><th scope="row" style="text-align:left"><a href="03-org-overview.html">globex</a></th><td>Not allowlisted</td><td><span class="chip">Active</span></td><td>1 / 3</td><td>6</td><td>0</td><td>1 h ago</td></tr>
+<tr><th scope="row" style="text-align:left"><a href="03-org-overview.html">initech</a></th><td>Not allowlisted</td><td><span class="chip warn">Uninstalled · purge in 18 days</span></td><td>—</td><td>0</td><td>0</td><td>3 weeks ago</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin:0;font-size:13px;color:#52525b">Opening an organisation shows the same customer screens, with the operator banner kept on top.</p>
+</main>
+</div>
+</body>
+</html>

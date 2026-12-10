@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fray · Data-flow diagram</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#18181b;background:#f4f4f5}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+.chip{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border:1px solid #a1a1aa;border-radius:999px;color:#3f3f46;background:#fff;white-space:nowrap}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.nav a{color:#3f3f46;text-decoration:none;font-size:14px}.nav a:hover{color:#18181b}
+</style>
+</head>
+<body>
+<div>
+<header class="nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:12px 32px;background:#fff;border-bottom:1px solid #d4d4d8">
+<a href="03-org-overview.html" style="font-weight:700;font-size:18px;color:#18181b">fray</a>
+<button style="font:inherit;font-size:14px;padding:6px 12px;border:1px solid #a1a1aa;border-radius:6px;background:#fff">acme-org ▾</button>
+<nav style="display:flex;gap:20px;flex-wrap:wrap"><a href="03-org-overview.html">Overview</a><a href="08-waivers.html">Waivers</a><a href="09-org-settings.html">Settings</a><a href="https://github.com/fluong/fray/tree/main/docs/rules">Rules ↗</a></nav>
+<span style="margin-left:auto" class="chip">Read-only preview</span>
+<span style="font-size:14px">@octocat</span><a href="01-sign-in.html">Sign out</a>
+</header>
+<main style="max-width:1200px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:20px">
+<div style="font-size:14px;color:#52525b"><a href="03-org-overview.html">acme-org</a> / <a href="04-repository.html">payments-infra</a> / infra-aws / <a href="05-scan.html">PR #412</a> / diagram</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<h1 style="margin:0;font-size:24px">Data-flow diagram</h1>
+<span style="font-size:13px;color:#52525b">6 elements · 5 flows · 1 trust boundary</span>
+<span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="chip" style="font:inherit;font-size:12px;background:#18181b;color:#fff;border-color:#18181b">Highlight findings</button><button class="chip" style="font:inherit;font-size:12px">Show diff vs baseline</button><button class="chip" style="font:inherit;font-size:12px">Fit</button></span>
+</div>
+<div style="overflow-x:auto;background:#fff;border:1px solid #d4d4d8;border-radius:8px">
+<div style="position:relative;width:1136px;height:540px">
+<div style="position:absolute;left:16px;top:24px;width:240px;height:496px;background:#fafafa;border:1px dashed #a1a1aa;border-radius:8px"></div>
+<div style="position:absolute;left:296px;top:24px;width:824px;height:496px;background:#f4f4f5;border:1px dashed #52525b;border-radius:8px"></div>
+<div style="position:absolute;left:28px;top:32px;font-size:12px;font-weight:600;color:#52525b">INTERNET</div>
+<div style="position:absolute;left:308px;top:32px;font-size:12px;font-weight:600;color:#3f3f46">TRUST BOUNDARY · network (aws)</div>
+<svg role="img" aria-label="From Internet to load balancer" width="87" height="8" viewBox="0 0 87 8" preserveAspectRatio="none" style="position:absolute;left:232px;top:276px;width:87px;height:8px;overflow:visible;fill:none;stroke:#52525b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#52525b" stroke="none" style="stroke:none;fill:#52525b;fill:context-stroke"/></marker></defs><path d="M 0 4 L 83 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg role="img" aria-label="From load balancer to ingest service" width="87" height="8" viewBox="0 0 87 8" preserveAspectRatio="none" style="position:absolute;left:512px;top:276px;width:87px;height:8px;overflow:visible;fill:none;stroke:#52525b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#52525b" stroke="none" style="stroke:none;fill:#52525b;fill:context-stroke"/></marker></defs><path d="M 0 4 L 83 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg role="img" aria-label="From ingest service to relational database, unencrypted, finding FR-035" width="87" height="8" viewBox="0 0 87 8" preserveAspectRatio="none" style="position:absolute;left:792px;top:276px;width:87px;height:8px;overflow:visible;fill:none;stroke:#c2410c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 6"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#c2410c" stroke="none" style="stroke:none;fill:#c2410c;fill:context-stroke"/></marker></defs><path d="M 0 4 L 83 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<svg role="img" aria-label="From ingest service up to queue" width="8" height="103" viewBox="0 0 8 103" preserveAspectRatio="none" style="position:absolute;left:692px;top:141px;width:8px;height:103px;overflow:visible;fill:none;stroke:#52525b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#52525b" stroke="none" style="stroke:none;fill:#52525b;fill:context-stroke"/></marker></defs><path d="M 4 103 L 4 4" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+<svg role="img" aria-label="From ingest service down to object storage" width="8" height="103" viewBox="0 0 8 103" preserveAspectRatio="none" style="position:absolute;left:692px;top:316px;width:8px;height:103px;overflow:visible;fill:none;stroke:#52525b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#52525b" stroke="none" style="stroke:none;fill:#52525b;fill:context-stroke"/></marker></defs><path d="M 4 0 L 4 99" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+<div style="position:absolute;left:40px;top:244px;width:192px;height:72px;box-sizing:border-box;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;border:1px solid #a1a1aa;border-radius:36px;font-size:14px"><span><b>internet</b><br><span class="mono">0.0.0.0/0</span></span></div>
+<div style="position:absolute;left:320px;top:244px;width:192px;height:72px;box-sizing:border-box;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;border:1px solid #a1a1aa;border-radius:6px;font-size:14px"><span><b>load_balancer</b><br><span class="mono">3b7d…e451</span></span></div>
+<div style="position:absolute;left:600px;top:244px;width:192px;height:72px;box-sizing:border-box;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;border:2px solid #18181b;border-radius:6px;font-size:14px"><span><b>service</b> · new<br><span class="mono">c81f…20aa</span></span></div>
+<div style="position:absolute;left:880px;top:244px;width:192px;height:72px;box-sizing:border-box;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff7ed;border:2px solid #c2410c;border-radius:6px;font-size:14px"><span><b>relational_db</b><br><span class="mono">e9c4…7a10</span></span></div>
+<div style="position:absolute;left:600px;top:68px;width:192px;height:72px;box-sizing:border-box;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;border:1px solid #a1a1aa;border-radius:6px;font-size:14px"><span><b>queue</b><br><span class="mono">77aa…1c0d</span></span></div>
+<div style="position:absolute;left:600px;top:420px;width:192px;height:72px;box-sizing:border-box;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;border:1px solid #a1a1aa;border-radius:6px;font-size:14px"><span><b>object_storage</b><br>customer_uploads</span></div>
+<div style="position:absolute;left:807px;top:252px;width:56px;text-align:center;font-size:12px;line-height:16px;color:#c2410c;font-weight:600">FR-035</div>
+<div style="position:absolute;left:880px;top:328px;width:192px;text-align:center;font-size:12px;line-height:16px;color:#b91c1c;font-weight:600">FR-029 · High · new</div>
+<div style="position:absolute;left:320px;top:328px;width:192px;text-align:center;font-size:12px;line-height:16px;color:#52525b">FR-001 · unverified</div>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;font-size:13px;color:#3f3f46">
+<span>Click an element or flow to see its attributes and findings in a side panel.</span>
+<span>Orange: has an open finding · dashed: flow finding · bold: added in this PR</span>
+</div>
+</main>
+</div>
+</body>
+</html>

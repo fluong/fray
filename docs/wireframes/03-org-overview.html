@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fray · Org overview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#18181b;background:#f4f4f5}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;background:#fff;border:1px solid #d4d4d8;border-radius:8px}
+.t th{text-align:left;font-weight:600;font-size:12px;color:#52525b;padding:10px 12px;border-bottom:1px solid #d4d4d8;background:#fafafa}
+.t td{padding:10px 12px;border-bottom:1px solid #e4e4e7;vertical-align:top}
+.t tbody tr:last-child td{border-bottom:0}
+.chip{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border:1px solid #a1a1aa;border-radius:999px;color:#3f3f46;background:#fff;white-space:nowrap}
+.warn{border-color:#c2410c;color:#c2410c}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.nav a{color:#3f3f46;text-decoration:none;font-size:14px}.nav a:hover{color:#18181b}
+</style>
+</head>
+<body>
+<div style="min-height:100%">
+<header class="nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:12px 32px;background:#fff;border-bottom:1px solid #d4d4d8">
+<a href="03-org-overview.html" style="font-weight:700;font-size:18px;color:#18181b">fray</a>
+<button style="font:inherit;font-size:14px;padding:6px 12px;border:1px solid #a1a1aa;border-radius:6px;background:#fff">acme-org ▾</button>
+<nav style="display:flex;gap:20px;flex-wrap:wrap"><a href="03-org-overview.html" style="font-weight:600;color:#18181b">Overview</a><a href="08-waivers.html">Waivers</a><a href="09-org-settings.html">Settings</a><a href="https://github.com/fluong/fray/tree/main/docs/rules">Rules ↗</a></nav>
+<span style="margin-left:auto" class="chip">Read-only preview</span>
+<span style="font-size:14px">@octocat</span><a href="01-sign-in.html">Sign out</a>
+</header>
+<main style="max-width:1200px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px">
+<h1 style="margin:0;font-size:28px">acme-org</h1>
+<span class="muted" style="color:#52525b;font-size:14px">Repository list computed at sign-in · session ends in 7 h 12 min</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px">
+<div style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:16px"><div style="font-size:12px;color:#52525b">Repositories enrolled</div><div style="font-size:28px;font-weight:600">3 / 3</div><div style="height:6px;background:#e4e4e7;border-radius:3px;margin-top:8px"><div style="width:100%;height:6px;background:#52525b;border-radius:3px"></div></div></div>
+<div style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:16px"><div style="font-size:12px;color:#52525b">Scans today (org)</div><div style="font-size:28px;font-weight:600">41 / 100</div><div style="height:6px;background:#e4e4e7;border-radius:3px;margin-top:8px"><div style="width:41%;height:6px;background:#52525b;border-radius:3px"></div></div></div>
+<div style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:16px"><div style="font-size:12px;color:#52525b">Open high, default branches</div><div style="font-size:28px;font-weight:600;color:#b91c1c">2</div><div style="font-size:12px;color:#52525b">across 1 repository</div></div>
+<div style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:16px"><div style="font-size:12px;color:#52525b">PRs blocked, last 7 days</div><div style="font-size:28px;font-weight:600">3</div><div style="font-size:12px;color:#52525b">of 26 PR scans</div></div>
+<div style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;padding:16px"><div style="font-size:12px;color:#52525b">Waivers expiring ≤ 14 days</div><div style="font-size:28px;font-weight:600">1</div><a href="08-waivers.html" style="font-size:12px">View register</a></div>
+</div>
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:18px">Repositories</h2>
+<div style="overflow-x:auto">
+<table class="t">
+<thead><tr><th scope="col" style="width:22%">Repository</th><th scope="col" style="width:14%">Stacks</th><th scope="col" style="width:16%">Baseline (default branch)</th><th scope="col" style="width:16%">Open on default · H / M / L</th><th scope="col" style="width:18%">Latest PR gate</th><th scope="col" style="width:14%">Last scan</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left;font-weight:600"><a href="04-repository.html">payments-infra</a></th><td><span class="chip">infra-aws</span> <span class="chip">infra-gcp</span></td><td>main · <span class="mono">a1b2c3d</span></td><td><b style="color:#b91c1c">2</b> / 5 / 3</td><td><span class="chip warn">Blocked</span> <a href="05-scan.html">#412</a></td><td>12 min ago</td></tr>
+<tr><th scope="row" style="text-align:left;font-weight:600"><a href="04-repository.html">edge-gateway</a></th><td><span class="chip">default</span></td><td>main · <span class="mono">9f8e7d6</span></td><td>0 / 2 / 6</td><td><span class="chip">Passed</span> <a href="05-scan.html">#88</a></td><td>3 h ago</td></tr>
+<tr><th scope="row" style="text-align:left;font-weight:600"><a href="04-repository.html">data-lake</a></th><td><span class="chip">default</span></td><td><span style="color:#52525b">No baseline yet</span></td><td>—</td><td><span class="chip warn">Skipped · rate_limited</span></td><td>yesterday</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:18px">Recent activity</h2>
+<div style="background:#fff;border:1px solid #d4d4d8;border-radius:8px;display:flex;flex-direction:column">
+<div style="display:flex;flex-wrap:wrap;gap:12px;padding:12px 16px;border-bottom:1px solid #e4e4e7;font-size:14px"><span class="chip warn">Blocked</span><span style="flex:1 1 300px">payments-infra · infra-aws · PR #412 · 2 new high findings</span><span style="color:#52525b">12 min ago</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;padding:12px 16px;border-bottom:1px solid #e4e4e7;font-size:14px"><span class="chip">Baseline</span><span style="flex:1 1 300px">edge-gateway · push to main · 1 finding resolved</span><span style="color:#52525b">3 h ago</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;padding:12px 16px;font-size:14px"><span class="chip warn">Skipped</span><span style="flex:1 1 300px">data-lake · 30 scans/repo/hour reached · retry after 18 min</span><span style="color:#52525b">yesterday</span></div>
+</div>
+</section>
+</main>
+</div>
+</body>
+</html>
