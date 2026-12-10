@@ -1,7 +1,7 @@
 # Privacy policy
 
 **Draft — not legal advice; to be reviewed before paid plans.**  
-**Last updated:** 2026-10-09
+**Last updated:** 2026-12-10
 
 This policy describes how Fray processes personal data when you install the
 GitHub App **Fray (getfray.dev)**, run scans, or use the read-only dashboard.
@@ -39,8 +39,9 @@ security issues (security and privacy inboxes may differ).
 |---|---|
 | GitHub account and install linkage | Account login, account id, installation id |
 | Repository enrollment | Repository ids and whether a repo is selected / active |
-| Install audit | Event metadata, including the GitHub **user id of the actor** (retained 12 months — see [trust.md](trust.md)) |
-| Scan authentication | Repository identity and ref from GitHub Actions **OIDC** tokens |
+| Install audit | Event metadata, including the GitHub **user id of the actor** and the **repository ids** the event added or removed (retained 12 months — see [trust.md](trust.md)) |
+| Scan authentication | Repository identity, ref, and workflow **run id and attempt** from GitHub Actions **OIDC** tokens |
+| Scan metadata | Commit SHAs (head and base), default-branch flag, optional stack label, and the Action or CLI **version number** sent with each scan |
 | Dashboard session | GitHub numeric user id, GitHub login, visible repository ids, creation / expiry / last-seen times, and a keyed hash of the session identifier (see [Dashboard](#dashboard)) |
 | Dashboard not-admitted log | GitHub numeric user id only (when sign-in succeeds but the user is not admitted) |
 | Operator dashboard page views | Operator GitHub id and login, page path, and organisation (retained 12 months) |

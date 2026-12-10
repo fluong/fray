@@ -4,7 +4,7 @@ How Fray handles data when you install the GitHub App, run scans from your CI,
 or use the read-only dashboard. Plain facts — no marketing claims beyond what
 the product does today.
 
-**Last updated:** 2026-10-09
+**Last updated:** 2026-12-10
 
 Hosted API: `https://api.getfray.dev`.  
 Hosted dashboard: `https://app.getfray.dev` (limited preview — see
@@ -31,7 +31,14 @@ new org, including App installs) unless Fray disables it at your request.
 
 Fray also learns **which GitHub repository and ref** ran the scan from the
 GitHub Actions OIDC token used to authenticate. Redaction does not hide that
-repository identity from Fray.
+repository identity from Fray. The scan also records the workflow **run id and
+attempt** from that token (so the dashboard can link to the run).
+
+Each scan request also carries the **commit SHAs** (head, and base for pull
+requests), whether the run is on the **default branch**, an optional **stack**
+label from your workflow, and the Action or CLI **version number**. These are
+stored with the scan. Fray does not receive pull request titles or
+descriptions.
 
 **Waivers** (from `.fray/waivers.yml`, sent in the existing `accepted_mitigations`
 field) include only the customer waiver **id**, rule id, redacted/hashed target
@@ -54,8 +61,8 @@ From install and webhook events (not from your source tree):
 
 - Account login, account id, and installation id  
 - Repository ids and enrollment state (which repos are selected / active)  
-- Install audit events, including the GitHub **user id of the actor**, retained
-  for **12 months**
+- Install audit events, including the GitHub **user id of the actor** and the
+  **repository ids** the event added or removed, retained for **12 months**
 
 ## Where data lives
 
