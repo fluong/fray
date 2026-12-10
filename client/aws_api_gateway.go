@@ -278,20 +278,71 @@ func restAPIEdgeAuth(api planResource, resources []planResource, idx configIndex
 		}
 		return openAPIEdgeAuthFromBody(api.address, raw, false)
 	}
+	methods = withoutPreflightMethods(methods)
 	if len(methods) == 0 {
 		return "", "", false
 	}
 	return aggregateMethodAuth(methods)
 }
 
+// withoutPreflightMethods drops OPTIONS methods. Browsers send CORS preflight
+// requests without credentials, so OPTIONS is NONE even on APIs whose real
+// methods all require IAM or Cognito; it serves no application data.
+func withoutPreflightMethods(methods []planResource) []planResource {
+	var out []planResource
+	for _, m := range methods {
+		if strings.EqualFold(stringAttr(m.values["http_method"]), "OPTIONS") {
+			continue
+		}
+		out = append(out, m)
+	}
+	return out
+}
+
+// withoutPreflightRoutes drops "OPTIONS /path" routes, for the same reason as
+// withoutPreflightMethods.
+func withoutPreflightRoutes(routes []planResource) []planResource {
+	var out []planResource
+	for _, r := range routes {
+		key := strings.ToUpper(strings.TrimSpace(stringAttr(r.values["route_key"])))
+		if strings.HasPrefix(key, "OPTIONS ") {
+			continue
+		}
+		out = append(out, r)
+	}
+	return out
+}
+
+// webSocketConnectRoutes keeps the $connect route. On a WebSocket API only
+// $connect can carry authorization; every other route runs on a connection
+// that $connect already admitted and is always NONE.
+func webSocketConnectRoutes(routes []planResource) []planResource {
+	var out []planResource
+	for _, r := range routes {
+		if stringAttr(r.values["route_key"]) == "$connect" {
+			out = append(out, r)
+		}
+	}
+	return out
+}
+
 func httpAPIEdgeAuth(api planResource, resources []planResource, idx configIndex) (scope, cause string, ok bool) {
 	routes := httpAPIRoutes(api, resources, idx)
+	if strings.EqualFold(stringAttr(api.values["protocol_type"]), "WEBSOCKET") {
+		// No $connect route: whether connections are authorized is unknown.
+		routes = webSocketConnectRoutes(routes)
+		if len(routes) == 0 {
+			return "", "", false
+		}
+		return aggregateRouteAuth(routes)
+	}
 	if raw, hasBody := apiOpenAPIBody(api); hasBody {
 		if len(routes) > 0 {
 			return "", "", false
 		}
 		return openAPIEdgeAuthFromBody(api.address, raw, true)
 	}
+	routes = withoutPreflightRoutes(routes)
 	if len(routes) == 0 {
 		return "", "", false
 	}
@@ -442,8 +493,9 @@ func integrationBackendFlow(
 }
 
 // integrationTransport classifies an API Gateway integration.
-// kind is "lambda", "http", "vpc_link", or "".
-// Only "lambda" currently produces a backend flow (see integrationBackendFlow).
+// kind is "lambda", "aws_service", "http", "vpc_link", or "".
+// Only "lambda" currently produces a backend flow (see integrationBackendFlow);
+// "aws_service" (SQS, DynamoDB, Step Functions, S3 …) produces none.
 // HTTP and VPC_LINK kinds are retained for unit tests and the VPC_LINK TODO.
 func integrationTransport(integ planResource) (transport, kind string) {
 	typ := strings.ToUpper(stringAttr(integ.values["integration_type"]))
@@ -456,6 +508,9 @@ func integrationTransport(integ planResource) (transport, kind string) {
 	}
 	switch typ {
 	case "AWS", "AWS_PROXY":
+		if !integrationTargetsLambda(integ) {
+			return "tls", "aws_service"
+		}
 		return "tls", "lambda"
 	case "HTTP", "HTTP_PROXY":
 		uri := stringAttr(integ.values["uri"])
@@ -466,6 +521,21 @@ func integrationTransport(integ planResource) (transport, kind string) {
 	default:
 		return "", ""
 	}
+}
+
+// integrationTargetsLambda is false when an AWS or AWS_PROXY integration
+// visibly targets another AWS service: an HTTP API integration_subtype
+// (SQS-SendMessage, StepFunctions-StartExecution …) or a known URI that is not
+// a Lambda ARN. An unknown URI still counts as Lambda, the common case.
+func integrationTargetsLambda(integ planResource) bool {
+	if stringAttr(integ.values["integration_subtype"]) != "" {
+		return false
+	}
+	uri := stringAttr(integ.values["uri"])
+	if uri == "" {
+		uri = stringAttr(integ.values["integration_uri"])
+	}
+	return uri == "" || strings.Contains(uri, ":lambda:")
 }
 
 func httpURITransport(uri string) string {
@@ -601,13 +671,16 @@ func awsAPIOutboundHTTPFlows(
 	return flows
 }
 
+// refsAPI reports whether r's attr references api directly. Only an API in r's
+// own module instance can match: two modules that each declare
+// aws_api_gateway_rest_api.this are different APIs.
 func refsAPI(r planResource, idx configIndex, attr string, api planResource) bool {
 	_, _, name, ok := splitResourceAddress(api.address)
-	if !ok {
+	if !ok || moduleInstancePrefix(r.address) != moduleInstancePrefix(api.address) {
 		return false
 	}
 	for _, ref := range idx.attrRefs(r.address, attr) {
-		if containsResource(ref, api.typ, name) {
+		if containsManagedResource(ref, api.typ, name) {
 			return true
 		}
 	}
@@ -616,7 +689,7 @@ func refsAPI(r planResource, idx configIndex, attr string, api planResource) boo
 
 func resolveLambdaFromURL(url planResource, resources []planResource, idx configIndex) (planResource, bool) {
 	for _, ref := range idx.attrRefs(url.address, "function_name") {
-		if fn, ok := findLambdaByRef(ref, resources); ok {
+		if fn, ok := findLambdaByRef(ref, url, resources); ok {
 			return fn, true
 		}
 	}
@@ -630,7 +703,7 @@ func resolveLambdaFromURL(url planResource, resources []planResource, idx config
 func resolveLambdaFromIntegration(integ planResource, resources []planResource, idx configIndex) (planResource, bool) {
 	for _, attr := range []string{"uri", "integration_uri"} {
 		for _, ref := range idx.attrRefs(integ.address, attr) {
-			if fn, ok := findLambdaByRef(ref, resources); ok {
+			if fn, ok := findLambdaByRef(ref, integ, resources); ok {
 				return fn, true
 			}
 		}
@@ -645,16 +718,19 @@ func resolveLambdaFromIntegration(integ planResource, resources []planResource, 
 	return planResource{}, false
 }
 
-func findLambdaByRef(ref string, resources []planResource) (planResource, bool) {
+// findLambdaByRef returns the aws_lambda_function that ref, written in from's
+// configuration, names. The function must be in from's module instance.
+func findLambdaByRef(ref string, from planResource, resources []planResource) (planResource, bool) {
+	fromMod := moduleInstancePrefix(from.address)
 	for _, r := range resources {
-		if r.typ != "aws_lambda_function" {
+		if r.typ != "aws_lambda_function" || moduleInstancePrefix(r.address) != fromMod {
 			continue
 		}
 		_, _, name, ok := splitResourceAddress(r.address)
 		if !ok {
 			continue
 		}
-		if containsResource(ref, "aws_lambda_function", name) {
+		if containsManagedResource(ref, "aws_lambda_function", name) {
 			return r, true
 		}
 	}

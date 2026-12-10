@@ -821,7 +821,7 @@ func publicListener(lb planResource, resources []planResource, idx configIndex) 
 		return "", transport, ""
 	}
 	if hasAuth {
-		if hasUnattributedListenerRule(resources, idx) {
+		if hasUnattributedListenerRule(listeners, resources, idx) {
 			return "", transport, ""
 		}
 		return "", transport, "authenticated"
@@ -961,20 +961,48 @@ func listenerRulesFor(ln planResource, resources []planResource, idx configIndex
 	return rules
 }
 
-// hasUnattributedListenerRule is true when any aws_lb_listener_rule in the plan
-// cannot be resolved to exactly one aws_lb_listener. Used to withhold
-// authenticated (not public) when an anonymous rule on this listener cannot be
-// ruled out.
-func hasUnattributedListenerRule(resources []planResource, idx configIndex) bool {
+// hasUnattributedListenerRule is true when an aws_lb_listener_rule in the plan
+// cannot be resolved to exactly one aws_lb_listener and might attach to one of
+// listeners. Used to withhold authenticated (not public) when an anonymous rule
+// on these listeners cannot be ruled out.
+func hasUnattributedListenerRule(listeners, resources []planResource, idx configIndex) bool {
 	for _, r := range resources {
 		if r.typ != "aws_lb_listener_rule" {
 			continue
 		}
-		if _, ok := resolveListenerRuleTarget(r, resources, idx); !ok {
-			return true
+		if _, ok := resolveListenerRuleTarget(r, resources, idx); ok {
+			continue
 		}
+		if listenerRuleExcluded(r, listeners, idx) {
+			continue
+		}
+		return true
 	}
 	return false
+}
+
+// listenerRuleExcluded is true when every listener_arn reference of rule is a
+// direct managed aws_lb_listener reference naming none of listeners. References
+// are module-local, so such a rule cannot attach to them. A module output, data
+// source, local, variable or literal ARN can point anywhere and never excludes.
+func listenerRuleExcluded(rule planResource, listeners []planResource, idx configIndex) bool {
+	ruleMod, _, _, _ := splitResourceAddress(rule.address)
+	meaningful := false
+	for _, ref := range idx.attrRefs(rule.address, "listener_arn") {
+		if isBareModuleRef(ref) {
+			continue
+		}
+		meaningful = true
+		if strings.HasPrefix(ref, "module.") || managedResourceNameFromRef(ref, "aws_lb_listener") == "" {
+			return false
+		}
+		for _, ln := range listeners {
+			if listenerRefPointsTo(ref, ln, ruleMod) {
+				return false
+			}
+		}
+	}
+	return meaningful
 }
 
 // resolveListenerRuleTarget follows listener_arn references (direct resource or
@@ -1028,7 +1056,7 @@ func resolveListenerRuleTarget(rule planResource, resources []planResource, idx 
 
 func listenerRefPointsTo(ref string, ln planResource, ruleMod string) bool {
 	_, _, name, ok := splitResourceAddress(ln.address)
-	if !ok || !containsResource(ref, "aws_lb_listener", name) {
+	if !ok || !containsManagedResource(ref, "aws_lb_listener", name) {
 		return false
 	}
 	lnMod, _, _, _ := splitResourceAddress(ln.address)
@@ -3756,6 +3784,39 @@ func dbSources(dbSG planResource, peers []planResource, resources, data []planRe
 		}
 	}
 	return uniqueElements(out)
+}
+
+// containsManagedResource is containsResource restricted to managed resources:
+// a data.<typ>.<name> reference names a different object and does not count.
+func containsManagedResource(ref, typ, name string) bool {
+	return containsResource(ref, typ, name) && managedResourceNameFromRef(ref, typ) == name
+}
+
+// moduleInstancePrefix returns the module path of a plan address, instance keys
+// included: `module.a["x"].module.b.` for `module.a["x"].module.b.aws_s3_bucket.c`,
+// "" for a root-module address. Terraform references are local to one module
+// instance, so two resources can only reference each other directly when their
+// prefixes are equal.
+func moduleInstancePrefix(addr string) string {
+	n := 0
+	for strings.HasPrefix(addr[n:], "module.") {
+		i := n + len("module.")
+		for i < len(addr) && addr[i] != '.' && addr[i] != '[' {
+			i++
+		}
+		if i < len(addr) && addr[i] == '[' {
+			end := strings.IndexByte(addr[i:], ']')
+			if end < 0 {
+				return addr[:n]
+			}
+			i += end + 1
+		}
+		if i >= len(addr) || addr[i] != '.' {
+			return addr[:n]
+		}
+		n = i + 1
+	}
+	return addr[:n]
 }
 
 func containsResource(ref, typ, name string) bool {

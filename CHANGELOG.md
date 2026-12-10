@@ -8,6 +8,26 @@
   variables pointing at Secrets Manager secrets are modeled as flows, so
   database-scope and secret-delivery rules can evaluate them.
 
+### Fixed
+
+- API Gateway methods, routes, stages, integrations and policies count only for
+  the API in their own module, so two modules that each declare an API with the
+  same name no longer share each other's authorization or stage.
+- CORS preflight (`OPTIONS`) methods and routes no longer make an API that
+  requires IAM, Cognito or JWT look anonymous.
+- On a WebSocket API only the `$connect` route decides authorization.
+- API Gateway integrations to AWS services other than Lambda (SQS, DynamoDB,
+  Step Functions …) no longer warn about an unresolved Lambda integration.
+- An ALB listener rule that references a `data.aws_lb_listener` is no longer
+  attributed to a managed listener with the same name, and a rule that can only
+  attach to another load balancer's listeners no longer withholds
+  `authenticated` from this one.
+
+### Changed
+
+- **FR-001** can report new results for API Gateway APIs and ALBs affected by
+  the fixes above.
+
 ## [0.42.0] — 2026-10-19
 
 ### Added
